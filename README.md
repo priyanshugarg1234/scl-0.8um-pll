@@ -35,6 +35,50 @@ This project is a **transistor-level charge-pump PLL** in the **SCL 0.8 µm CMOS
 
 ---
 
+## 📷 Circuit Schematics
+
+Transistor sizes are W/L in µm.
+
+### Phase-Frequency Detector
+
+<p align="center">
+  <img src="images/circuits/pfd.png" width="800"/>
+</p>
+
+### NAND Gates (Transistor Level)
+
+<p align="center">
+  <img src="images/circuits/nand_gates.png" width="850"/>
+</p>
+
+### Charge Pump
+
+<p align="center">
+  <img src="images/circuits/charge_pump.png" width="700"/>
+</p>
+
+### Loop Filter
+
+<p align="center">
+  <img src="images/circuits/loop_filter.png" width="650"/>
+</p>
+
+### Voltage-Controlled Oscillator
+
+<p align="center">
+  <img src="images/circuits/vco.png" width="900"/>
+</p>
+
+### Divider Flip-Flop
+
+<p align="center">
+  <img src="images/circuits/toggle_flip_flop.png" width="950"/>
+</p>
+
+These diagrams are drawn by `scripts/draw_circuits.py`, which checks each transistor's size and nets against `scripts/circuits.py` (gate count only for the detector). The simulated schematics are the Xschem files in `xschem/`.
+
+---
+
 ## 📊 Results
 
 Simulation results, not silicon measurements.
@@ -83,12 +127,6 @@ At the nominal corner it also locks from 16 to 80 MHz with a 2 to 10 MHz referen
 
 <p align="center">
   <img src="images/vco_tuning.png" width="800"/>
-</p>
-
-## 📷 Charge Pump Schematic
-
-<p align="center">
-  <img src="images/charge_pump_schematic.png" width="800"/>
 </p>
 
 ## 📷 Layout
