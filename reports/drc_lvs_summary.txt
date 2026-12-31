@@ -1,0 +1,10 @@
+DRC categories 71 violations 0
+      1 2026-12-31 06:44:19 +0530: INFO : Congratulations! Netlists match.
+      1 Warning: Not a known parameter for circuit 'RNW': 'M' in sim/work/pll_top.cdl, line 75
+      1 Warning: Not a known parameter for circuit 'RNW': 'M' in sim/work/pll_top.cdl, line 76
+      1 Warning: Not a known parameter for circuit 'RNW': 'M' in sim/work/pll_top.cdl, line 77
+      1 Warning: Not a known parameter for circuit 'RNW': 'M' in sim/work/pll_top.cdl, line 78
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pll_top and pll_top are equivalent.
+Circuits match uniquely.

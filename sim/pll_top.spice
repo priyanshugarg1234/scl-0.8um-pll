@@ -1,0 +1,252 @@
+** sch_path: xschem/pll_top.sch
+.subckt pll_top REF IBIAS CLKOUT VCTRL FB VDD VSS
+*.ipin REF
+*.ipin IBIAS
+*.opin CLKOUT
+*.iopin VCTRL
+*.opin FB
+*.iopin VDD
+*.iopin VSS
+xpfd REF FB upb dn VDD VSS pfd
+xcp upb dn IBIAS VCTRL VDD VSS charge_pump
+xlf VCTRL VSS loop_filter
+xvco VCTRL clk VDD VSS vco
+xdiv clk FB VDD VSS div8
+xbuf1 clk ckb VDD VSS inv4
+xbuf2 ckb CLKOUT VDD VSS inv4
+.ends
+
+* expanding   symbol:  pfd.sym # of pins=6
+** sym_path: xschem/pfd.sym
+** sch_path: xschem/pfd.sch
+.subckt pfd REF FB UPB DN VDD VSS
+*.ipin REF
+*.ipin FB
+*.opin UPB
+*.opin DN
+*.iopin VDD
+*.iopin VSS
+xa1 REF UPB a1 VDD VSS nand2
+xs1 a1 s1b s1 VDD VSS nand2
+xr1 s1 rst s1b VDD VSS nand2
+xu a1 s1 rst UPB VDD VSS nand3
+xrst a1 s1 s2 a2 rst0 VDD VSS nand4
+xd1 rst0 rst1 VDD VSS inv1
+xd2 rst1 rst VDD VSS inv1
+xa2 FB DNB a2 VDD VSS nand2
+xs2 a2 s2b s2 VDD VSS nand2
+xr2 s2 rst s2b VDD VSS nand2
+xdn a2 s2 rst DNB VDD VSS nand3
+xinv DNB DN VDD VSS inv1
+.ends
+
+
+* expanding   symbol:  charge_pump.sym # of pins=6
+** sym_path: xschem/charge_pump.sym
+** sch_path: xschem/charge_pump.sch
+.subckt charge_pump UPB DN IBIAS CPOUT VDD VSS
+*.ipin UPB
+*.ipin DN
+*.ipin IBIAS
+*.opin CPOUT
+*.iopin VDD
+*.iopin VSS
+MMN1 IBIAS IBIAS nr VSS n L=2u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+MMN2 nr VDD VSS VSS n L=0.8u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+MMP1 pr1 VSS VDD VDD p L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMP2 pbias pbias pr1 VDD p L=2u W=18u ad=55.8p as=55.8p pd=42.2u ps=42.2u nrd=0.1 nrs=0.1 m=1
+MMN3 pbias IBIAS nr2 VSS n L=2u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+MMN4 nr2 VDD VSS VSS n L=0.8u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+MMP3 psw UPB VDD VDD p L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMP4 CPOUT pbias psw VDD p L=2u W=18u ad=55.8p as=55.8p pd=42.2u ps=42.2u nrd=0.1 nrs=0.1 m=1
+MMN5 CPOUT IBIAS nsw VSS n L=2u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+MMN6 nsw DN VSS VSS n L=0.8u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+.ends
+
+
+* expanding   symbol:  loop_filter.sym # of pins=2
+** sym_path: xschem/loop_filter.sym
+** sch_path: xschem/loop_filter.sch
+.subckt loop_filter VCTRL VSS
+*.iopin VCTRL
+*.iopin VSS
+MMN1 VSS vz VSS VSS n L=27u W=27u ad=83.7p as=83.7p pd=60.2u ps=60.2u nrd=0.06667 nrs=0.06667 m=48
+MMN2 VSS VCTRL VSS VSS n L=27u W=27u ad=83.7p as=83.7p pd=60.2u ps=60.2u nrd=0.06667 nrs=0.06667 m=3
+XR1 r1 VCTRL RNW W=10u L=80u m=1
+XR2 r2 r1 RNW W=10u L=80u m=1
+XR3 r3 r2 RNW W=10u L=80u m=1
+XR4 vz r3 RNW W=10u L=80u m=1
+.ends
+
+
+* expanding   symbol:  vco.sym # of pins=4
+** sym_path: xschem/vco.sym
+** sch_path: xschem/vco.sch
+.subckt vco VCTRL CLK VDD VSS
+*.ipin VCTRL
+*.opin CLK
+*.iopin VDD
+*.iopin VSS
+MMP1 vbp vbp VDD VDD p L=3u W=10u ad=31p as=31p pd=26.2u ps=26.2u nrd=0.18 nrs=0.18 m=1
+MMN1 vbp VCTRL VSS VSS n L=3u W=4u ad=12.4p as=12.4p pd=14.2u ps=14.2u nrd=0.45 nrs=0.45 m=1
+x1 o5 VCTRL vbp o1 VDD VSS vco_stage
+x2 o1 VCTRL vbp o2 VDD VSS vco_stage
+x3 o2 VCTRL vbp o3 VDD VSS vco_stage
+x4 o3 VCTRL vbp o4 VDD VSS vco_stage
+x5 o4 VCTRL vbp o5 VDD VSS vco_stage
+xb1 o5 b1 VDD VSS inv1
+xb2 b1 CLK VDD VSS inv4
+.ends
+
+
+* expanding   symbol:  div8.sym # of pins=4
+** sym_path: xschem/div8.sym
+** sch_path: xschem/div8.sch
+.subckt div8 CLK FB VDD VSS
+*.ipin CLK
+*.opin FB
+*.iopin VDD
+*.iopin VSS
+x1 CLK q1 q1b VDD VSS tff
+x2 q1 q2 q2b VDD VSS tff
+x3 q2 FB q3b VDD VSS tff
+.ends
+
+
+* expanding   symbol:  inv4.sym # of pins=4
+** sym_path: xschem/inv4.sym
+** sch_path: xschem/inv4.sch
+.subckt inv4 A Y VDD VSS
+*.ipin A
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+MMP1 Y A VDD VDD p L=0.8u W=24u ad=74.4p as=74.4p pd=54.2u ps=54.2u nrd=0.075 nrs=0.075 m=1
+MMN1 Y A VSS VSS n L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+.ends
+
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: xschem/nand2.sym
+** sch_path: xschem/nand2.sch
+.subckt nand2 A B Y VDD VSS
+*.ipin A
+*.ipin B
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+MMP1 Y A VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN1 Y A Y_n1 VSS n L=0.8u W=7u ad=21.7p as=21.7p pd=20.2u ps=20.2u nrd=0.2571 nrs=0.2571 m=1
+MMN2 Y_n1 B VSS VSS n L=0.8u W=7u ad=21.7p as=21.7p pd=20.2u ps=20.2u nrd=0.2571 nrs=0.2571 m=1
+MMP2 Y B VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+.ends
+
+
+* expanding   symbol:  nand3.sym # of pins=6
+** sym_path: xschem/nand3.sym
+** sch_path: xschem/nand3.sch
+.subckt nand3 A B C Y VDD VSS
+*.ipin A
+*.ipin B
+*.ipin C
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+MMP1 Y A VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN1 Y A Y_n1 VSS n L=0.8u W=10u ad=31p as=31p pd=26.2u ps=26.2u nrd=0.18 nrs=0.18 m=1
+MMN2 Y_n1 B Y_n2 VSS n L=0.8u W=10u ad=31p as=31p pd=26.2u ps=26.2u nrd=0.18 nrs=0.18 m=1
+MMN3 Y_n2 C VSS VSS n L=0.8u W=10u ad=31p as=31p pd=26.2u ps=26.2u nrd=0.18 nrs=0.18 m=1
+MMP2 Y B VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP3 Y C VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+.ends
+
+
+* expanding   symbol:  nand4.sym # of pins=7
+** sym_path: xschem/nand4.sym
+** sch_path: xschem/nand4.sch
+.subckt nand4 A B C D Y VDD VSS
+*.ipin A
+*.ipin B
+*.ipin C
+*.ipin D
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+MMP1 Y A VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN1 Y A Y_n1 VSS n L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMN2 Y_n1 B Y_n2 VSS n L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMN3 Y_n2 C Y_n3 VSS n L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMN4 Y_n3 D VSS VSS n L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMP2 Y B VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP3 Y C VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP4 Y D VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+.ends
+
+
+* expanding   symbol:  inv1.sym # of pins=4
+** sym_path: xschem/inv1.sym
+** sch_path: xschem/inv1.sch
+.subckt inv1 A Y VDD VSS
+*.ipin A
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+MMP1 Y A VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN1 Y A VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+.ends
+
+
+* expanding   symbol:  vco_stage.sym # of pins=6
+** sym_path: xschem/vco_stage.sym
+** sch_path: xschem/vco_stage.sch
+.subckt vco_stage A VCTRL VBP Y VDD VSS
+*.ipin A
+*.ipin VCTRL
+*.ipin VBP
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+MMP1 sp VBP VDD VDD p L=3u W=10u ad=31p as=31p pd=26.2u ps=26.2u nrd=0.18 nrs=0.18 m=1
+MMP2 Y A sp VDD p L=0.8u W=12u ad=37.2p as=37.2p pd=30.2u ps=30.2u nrd=0.15 nrs=0.15 m=1
+MMN1 Y A sn VSS n L=0.8u W=6u ad=18.6p as=18.6p pd=18.2u ps=18.2u nrd=0.3 nrs=0.3 m=1
+MMN2 sn VCTRL VSS VSS n L=3u W=4u ad=12.4p as=12.4p pd=14.2u ps=14.2u nrd=0.45 nrs=0.45 m=1
+.ends
+
+
+* expanding   symbol:  tff.sym # of pins=5
+** sym_path: xschem/tff.sym
+** sch_path: xschem/tff.sch
+.subckt tff CK Q QB VDD VSS
+*.ipin CK
+*.opin Q
+*.opin QB
+*.iopin VDD
+*.iopin VSS
+MMP1 cb CK VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN1 cb CK VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP2 c cb VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN2 c cb VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP3 m_p1 QB VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP4 m c m_p1 VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN3 m cb m_n1 VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMN4 m_n1 QB VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP5 mb m VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN5 mb m VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP6 mfp mb VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP7 m cb mfp VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN6 m c mfn VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMN7 mfn mb VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP8 s_p1 mb VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP9 s cb s_p1 VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN8 s c s_n1 VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMN9 s_n1 mb VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP10 Q s VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN10 Q s VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP11 sfp Q VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMP12 s c sfp VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN11 s cb sfn VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMN12 sfn Q VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+MMP13 QB Q VDD VDD p L=0.8u W=9u ad=27.9p as=27.9p pd=24.2u ps=24.2u nrd=0.2 nrs=0.2 m=1
+MMN13 QB Q VSS VSS n L=0.8u W=4.5u ad=13.95p as=13.95p pd=15.2u ps=15.2u nrd=0.4 nrs=0.4 m=1
+.ends
+

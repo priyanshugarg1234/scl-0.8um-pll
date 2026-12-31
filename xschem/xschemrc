@@ -1,0 +1,8 @@
+# start xschem from this folder with PDK_ROOT and PDK set
+set PDK_ROOT $env(PDK_ROOT)
+set PDK $env(PDK)
+set XSCHEM_LIBRARY_PATH {}
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :${PDK_ROOT}/${PDK}/libs.tech/xschem/scl_pcell
+append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
+set netlist_dir [file dirname [file normalize [info script]]]/../sim

@@ -1,0 +1,49 @@
+Flattening unmatched subcell nand2 in circuit pfd (1)(6 instances)
+Flattening unmatched subcell nand3 in circuit pfd (1)(2 instances)
+Flattening unmatched subcell nand4 in circuit pfd (1)(1 instance)
+Flattening unmatched subcell inv1 in circuit pfd (1)(3 instances)
+Flattening unmatched subcell vco_stage in circuit vco (1)(5 instances)
+Flattening unmatched subcell inv1 in circuit vco (1)(1 instance)
+Flattening unmatched subcell inv4 in circuit vco (1)(1 instance)
+Flattening unmatched subcell tff in circuit div8 (1)(3 instances)
+Flattening unmatched subcell pfd in circuit pll_top (1)(1 instance)
+Flattening unmatched subcell charge_pump in circuit pll_top (1)(1 instance)
+Flattening unmatched subcell loop_filter in circuit pll_top (1)(1 instance)
+Flattening unmatched subcell vco in circuit pll_top (1)(1 instance)
+Flattening unmatched subcell div8 in circuit pll_top (1)(1 instance)
+Flattening unmatched subcell inv4 in circuit pll_top (1)(2 instances)
+
+Cell RNW disconnected node: 1
+Cell RNW disconnected node: 2
+
+Cell RNW disconnected node: 1
+Cell RNW disconnected node: 2
+Equate pins:  cell RNW and/or RNW has no elements.
+Class pll_top:  Merged 49 devices.
+
+Subcircuit summary:
+Circuit 1: pll_top                         |Circuit 2: pll_top                         
+-------------------------------------------|-------------------------------------------
+p (83)                                     |p (83)                                     
+n (87)                                     |n (87)                                     
+RNW (4)                                    |RNW (4)                                    
+Number of devices: 174                     |Number of devices: 174                     
+Number of nets: 105                        |Number of nets: 105                        
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pll_top                         |Circuit 2: pll_top                         
+-------------------------------------------|-------------------------------------------
+VCTRL                                      |VCTRL                                      
+IBIAS                                      |IBIAS                                      
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+FB                                         |FB                                         
+REF                                        |REF                                        
+CLKOUT                                     |CLKOUT                                     
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pll_top and pll_top are equivalent.
+Circuits match uniquely.

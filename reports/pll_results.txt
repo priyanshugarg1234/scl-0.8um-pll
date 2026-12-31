@@ -1,0 +1,2 @@
+work/pll_nom.raw {'locked': True, 'tlock_us': 17.231, 'fout_MHz': 40.002, 'vctrl': 2.386, 'ripple_mVpp': 10.027, 'period_pkpk_ps': 356.817, 'period_rms_ps': 68.818, 'static_phase_ns': -3.691, 'idd_mA': 0.769, 'vctrl_max': 2.493}
+work/pll_pex.raw {'locked': True, 'tlock_us': 19.878, 'fout_MHz': 40.0, 'vctrl': 2.691, 'ripple_mVpp': 9.69, 'period_pkpk_ps': 315.712, 'period_rms_ps': 83.211, 'static_phase_ns': -2.881, 'idd_mA': 0.962, 'vctrl_max': 2.807}

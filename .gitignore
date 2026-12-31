@@ -1,0 +1,13 @@
+sim/work/
+sim/.spiceinit
+sim/tb_pll.spice
+sim/tb_vco.spice
+*.raw
+*.log
+*.lyrdb
+*.lvsdb
+__pycache__/
+# never commit the PDK
+open_source_scl_cp8d/
+*PDK*/
+*PDK*.zip

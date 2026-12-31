@@ -1,0 +1,6 @@
+VCO 1.5 V: freq_mhz            =  7.83065e+00
+VCO 2.0 V: freq_mhz            =  2.25932e+01
+VCO 2.5 V: freq_mhz            =  4.62432e+01
+VCO 3.0 V: freq_mhz            =  7.77117e+01
+VCO 3.5 V: freq_mhz            =  1.08565e+02
+VCO 4.0 V: freq_mhz            =  1.29851e+02
