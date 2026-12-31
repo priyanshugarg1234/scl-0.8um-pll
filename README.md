@@ -107,26 +107,6 @@ At the nominal corner it also locks from 16 to 80 MHz with a 2 to 10 MHz referen
 
 ---
 
-## ▶ How to Run
-
-The SCL PDK is **not included**. Get the 0.8 µm analog PDK from SCL.
-
-```bash
-sudo apt install -y xschem ngspice magic netgen-lvs klayout xvfb xterm python3-pip
-pip3 install --break-system-packages klayout numpy
-
-export PDK_ROOT=/path/to/open_source_scl_cp8d/open_pdks
-export PDK=scl_cp8d
-export OMP_NUM_THREADS=1
-bash run_all.sh
-```
-
-To simulate from the schematic, run `run_all.sh` once, then:
-
-```bash
-cd xschem
-xschem --rcfile xschemrc tb_pll.sch     # click Netlist, then Simulate
-```
 
 ## 📁 Folders
 
