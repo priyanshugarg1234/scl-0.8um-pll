@@ -107,22 +107,7 @@ At the nominal corner it also locks from 16 to 80 MHz with a 2 to 10 MHz referen
 
 ---
 
-
-## 📁 Folders
-
-| Folder | Contents |
-| ------ | -------- |
-| `xschem/` | Schematics, symbols and testbenches |
-| `sim/` | Netlists and ngspice testbenches |
-| `layout/` | GDSII and Magic layout |
-| `scripts/` | Circuit description, layout generator and checks |
-| `reports/` | Text results |
-
-The schematics and layout are generated from `scripts/circuits.py`, so running `run_all.sh` overwrites manual edits.
-
----
-
-## ⚠ Limitations
+##  Limitations
 
 * Phase noise, random jitter and device mismatch are not simulated
 * The post-layout netlist has capacitance but no wiring resistance
@@ -130,9 +115,7 @@ The schematics and layout are generated from `scripts/circuits.py`, so running `
 
 ---
 
-## 🤖 AI Assistance
 
-AI-assisted tools (Claude, Anthropic) were used extensively for the circuit design, scripts, simulations and documentation.
 
 ---
 
